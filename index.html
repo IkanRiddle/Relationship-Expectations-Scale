@@ -42,7 +42,7 @@ header p{margin:0;max-width:62ch;opacity:.92}
 <header>
  <div class="wrap">
   <div class="top"><span data-t="kicker" style="font-size:14px;opacity:.9">关系期待对齐</span>
-   <div class="lang" role="group" aria-label="language"><button id="lz" aria-pressed="true">中文</button><button id="lj" aria-pressed="false">日本語</button></div></div>
+   <div class="lang" role="group" aria-label="language"><button id="lz" aria-pressed="true">中文</button><button id="lj" aria-pressed="false">日本語</button><button id="le" aria-pressed="false">EN</button></div></div>
   <h1 data-t="title">关系期待量表</h1>
   <p data-t="intro">每一项都是两端之间的七级刻度，选你实际想要的位置，不是你觉得「应该」的位置。再标一下这一项对你有多重要。两个人各自填完，交换代码，就能看到期待在哪里重合、在哪里分歧。</p>
  </div>
@@ -110,8 +110,9 @@ section h2{font-size:22px;margin:0 0 4px;color:var(--acc)}
 {
 const T={
 zh:{kicker:"关系期待对齐",title:"关系期待量表",intro:"每一项都是两端之间的七级刻度，选你实际想要的位置，不是你觉得「应该」的位置。再标一下这一项对你有多重要。两个人各自填完，交换代码，就能看到期待在哪里重合、在哪里分歧。",name:"填写人",legend:"在意度：底线 = 不满足就无法继续；在意 = 有分歧需要谈；随缘 = 怎样都可以。答案只保存在这个浏览器里。",imp:["底线","在意","随缘"],note:"备注",expH:"导出我的答案",expP:"代码可以发给对方；文字版适合直接贴进信里。",cpCode:"复制代码",cpText:"复制文字版",clear:"清空答案",cmpH:"和对方比较",cmpP:"粘贴对方导出的代码。分歧大、且有一方标了底线或在意的项目排在最前面。",cmpGo:"比较",copied:"已复制",cleared:"已清空",bad:"代码无法读取",me:"我",them:"对方",talk:"需要谈",diff:"有差异",same:"基本一致",gap:"差距",confirm:"再点一次确认清空",none:"无"},
-ja:{kicker:"関係への期待のすり合わせ",title:"関係期待スケール",intro:"各項目は両端のあいだの7段階です。「こうあるべき」ではなく、実際に望む位置を選んでください。そのうえで、その項目がどれほど大事かを印します。二人がそれぞれ記入してコードを交換すると、期待が重なるところと分かれるところが見えます。",name:"記入者",legend:"重要度：譲れない＝満たされなければ続けられない／気になる＝違いがあれば話し合いたい／こだわらない＝どちらでもいい。回答はこのブラウザにだけ保存されます。",imp:["譲れない","気になる","こだわらない"],note:"メモ",expH:"自分の回答を書き出す",expP:"コードは相手に送れます。テキスト版は手紙にそのまま貼れます。",cpCode:"コードをコピー",cpText:"テキスト版をコピー",clear:"回答を消去",cmpH:"相手と比べる",cmpP:"相手のコードを貼り付けてください。差が大きく、どちらかが「譲れない」か「気になる」を付けた項目が先に並びます。",cmpGo:"比べる",copied:"コピーしました",cleared:"消去しました",bad:"コードを読み取れません",me:"自分",them:"相手",talk:"話し合いが必要",diff:"違いあり",same:"ほぼ一致",gap:"差",confirm:"もう一度押すと消去します",none:"なし"}};
-const D=[
+ja:{kicker:"関係への期待のすり合わせ",title:"関係期待スケール",intro:"各項目は両端のあいだの7段階です。「こうあるべき」ではなく、実際に望む位置を選んでください。そのうえで、その項目がどれほど大事かを印します。二人がそれぞれ記入してコードを交換すると、期待が重なるところと分かれるところが見えます。",name:"記入者",legend:"重要度：譲れない＝満たされなければ続けられない／気になる＝違いがあれば話し合いたい／こだわらない＝どちらでもいい。回答はこのブラウザにだけ保存されます。",imp:["譲れない","気になる","こだわらない"],note:"メモ",expH:"自分の回答を書き出す",expP:"コードは相手に送れます。テキスト版は手紙にそのまま貼れます。",cpCode:"コードをコピー",cpText:"テキスト版をコピー",clear:"回答を消去",cmpH:"相手と比べる",cmpP:"相手のコードを貼り付けてください。差が大きく、どちらかが「譲れない」か「気になる」を付けた項目が先に並びます。",cmpGo:"比べる",copied:"コピーしました",cleared:"消去しました",bad:"コードを読み取れません",me:"自分",them:"相手",talk:"話し合いが必要",diff:"違いあり",same:"ほぼ一致",gap:"差",confirm:"もう一度押すと消去します",none:"なし"},
+en:{kicker:"Aligning relationship expectations",title:"Relationship expectations scale",intro:"Each item is a seven-step scale between two poles. Choose the point you actually want, not the one you think you should want. Then mark how much the item matters to you. When two people have each filled it in and swapped codes, the page shows where their expectations overlap and where they diverge.",name:"Name",legend:"Importance: Dealbreaker = cannot continue if unmet; Matters = differences need discussing; Flexible = either way is fine. Answers are saved only in this browser.",imp:["Dealbreaker","Matters","Flexible"],note:"Note",expH:"Export my answers",expP:"The code can be sent to the other person; the text version can be pasted straight into a letter.",cpCode:"Copy code",cpText:"Copy text version",clear:"Clear answers",cmpH:"Compare with someone",cmpP:"Paste the code the other person exported. Items with large gaps, where either person marked Dealbreaker or Matters, come first.",cmpGo:"Compare",copied:"Copied",cleared:"Cleared",bad:"Could not read the code",me:"Me",them:"Them",talk:"Needs a talk",diff:"Some difference",same:"Mostly aligned",gap:"Gap",confirm:"Press again to clear",none:"None"}};
+let D=[
 ["居住与空间|住まいと空間",[
 "a1|同居|同居|长期不同居|尽早同居|ずっと別居|早く同居したい",
 "a2|独处时间|一人の時間|需要大量独处|尽量待在一起|一人の時間が多く必要|できるだけ一緒にいたい",
@@ -175,7 +176,65 @@ const D=[
 "h4|支持对方的人生变动|相手の人生の転機を支えること|维持现状优先|无条件支持|現状維持を優先|無条件に支える",
 "h5|年龄与人生阶段差异|年齢や人生段階の差|必须相近|完全不在意|近くないと難しい|まったく気にしない",
 "h6|关系定义的明确程度|関係の定義の明確さ|不需要命名|必须明确定义|名前は要らない|明確に定義したい"]]
-].map(([h,a])=>({h:h.split("|"),items:a.map(s=>{const p=s.split("|");return{id:p[0],zh:[p[1],p[3],p[4]],ja:[p[2],p[5],p[6]]}})}));
+];
+const EH=["Living and space","Body and intimacy","Exclusivity and boundaries","Communication and emotion","Time and priorities","Money and shared duties","Family and the future","Values and the individual"];
+const EN={
+a1:["Living together","Live apart long-term","Move in as soon as possible"],
+a2:["Time alone","Need a lot of time alone","Be together as much as possible"],
+a3:["Sleeping arrangement","Separate rooms","Same bed"],
+a4:["Daily rhythm","Each keeps their own schedule","Keep schedules in sync"],
+a5:["Relocating","Would not move for the relationship","Willing to move cities or countries"],
+a6:["Tidiness standard","Relaxed","Strict"],
+b1:["Everyday physical affection","Rare","Frequent"],
+b2:["Affection in public","None at all","Whatever feels natural"],
+b3:["Importance of sex in the relationship","Optional","A core part"],
+b4:["Expected frequency of sex","Low","High"],
+b5:["Openness to trying new things in sex","Only what is familiar","Happy to try new things"],
+b6:["Pace of physical intimacy","Slow","Fast"],
+c1:["Exclusivity (with real people)","Strictly monogamous","Open relationship"],
+c8:["Romantic investment in fictional characters (otome games, 2D characters, AI companions)","Counts as cheating","Completely fine"],
+c2:["Meeting one-on-one with a friend who could be a romantic interest","Not acceptable","No problem at all"],
+c3:["Contact with exes","Cut off completely","Stay in normal contact"],
+c4:["Phones and privacy","Never look at each other's","Fully transparent to each other"],
+c5:["Telling people about the relationship","Keep it private","Tell everyone"],
+c6:["Showing it on social media","Never post","Post often"],
+c7:["Expressing jealousy","Should not show it","Fine to say it directly"],
+d1:["Everyday contact frequency","Only when there is something to say","Several times a day"],
+d2:["Expected reply speed","A few days is fine","Want quick replies"],
+d3:["Saying affection out loud","Understood without saying","Say it often"],
+d4:["How to be supported emotionally","Help me solve the problem","Listen and stay with me first"],
+d5:["When to deal with conflict","Talk after a few days of cooling down","Settle it on the spot"],
+d6:["Depth of my own self-disclosure","Keep a lot to myself","Share almost everything"],
+d9:["Depth of self-disclosure I expect from my partner","Fine if they keep a lot to themselves","Want them to share almost everything"],
+d7:["Whether a partner should look after my moods","I handle my own emotions","My partner is responsible for comforting me"],
+d8:["Directness of criticism and feedback","Tactful","Direct"],
+e1:["Relationship versus career","Career first","Relationship first"],
+e2:["Time with one's own friends","Little","A lot"],
+e3:["Joining each other's social circles","Keep them separate","Blend them deeply"],
+e4:["Holidays and anniversaries","Not important","Must be observed"],
+e5:["Planning","Spontaneous","Planned in advance"],
+e6:["Minimum meeting frequency","Rarely is fine","Must meet often"],
+e7:["Tolerance for long distance","Not acceptable","Fine even long-term"],
+f1:["Financial structure","Completely separate","Fully merged"],
+f2:["Splitting everyday costs","Strict 50/50","By income or convenience"],
+f3:["Spending habits","Frugal, saving","Enjoy the present"],
+f4:["Consulting on large purchases","Decide alone","Must discuss"],
+f5:["Dividing housework","Exactly half each","By ability and willingness"],
+f6:["Care during illness or hard times","Each handles their own","Care for them fully"],
+g1:["Marriage","Not needed","Required"],
+g2:["Having biological children","Don't want them","Definitely want them"],
+g3:["Adoption","Not considering it","Actively considering it"],
+g4:["Involvement in raising children","Limited","Total"],
+g5:["Distance from the partner's family","Keep a distance","Close and frequent contact"],
+g6:["Supporting parents in old age","Each supports their own","Share it together"],
+g7:["Time horizon of the relationship","See how it goes","Assume it is for life"],
+h1:["Need for shared values","Big differences are fine","Must closely match"],
+h2:["Shared interests","Not needed","Very important"],
+h3:["Expecting the partner to change","Accept them as they are","Hope to grow and change together"],
+h4:["Supporting the partner's life changes","Keeping things stable comes first","Support them unconditionally"],
+h5:["Differences in age or life stage","Must be similar","Don't mind at all"],
+h6:["How clearly the relationship is defined","No need to name it","Must be clearly defined"]};
+D=D.map(([h,a],k)=>({h:[...h.split("|"),EH[k]],items:a.map(s=>{const p=s.split("|");return{id:p[0],zh:[p[1],p[3],p[4]],ja:[p[2],p[5],p[6]],en:EN[p[0]]}})}));
 const ALL=D.flatMap(s=>s.items),K="rel-scale-v1";
 let lang="zh",S={n:"",v:{},i:{},o:{}},other=null,clrArm=false;
 try{const r=JSON.parse(localStorage.getItem(K)||"null");if(r&&r.v)S=Object.assign(S,r);if(r&&r.lang)lang=r.lang}catch(e){}
@@ -183,10 +242,10 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.assign({lang},S
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id),form=$("form");
 function render(){
- const t=T[lang],li=lang=="zh"?0:1;
- document.documentElement.lang=lang=="zh"?"zh":"ja";
+ const t=T[lang],li={zh:0,ja:1,en:2}[lang];
+ document.documentElement.lang=lang;
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
- $("lz").setAttribute("aria-pressed",lang=="zh");$("lj").setAttribute("aria-pressed",lang=="ja");
+ $("lz").setAttribute("aria-pressed",lang=="zh");$("lj").setAttribute("aria-pressed",lang=="ja");$("le").setAttribute("aria-pressed",lang=="en");
  let n=0;
  form.innerHTML=D.map(s=>`<section><h2>${s.h[li]}</h2>${s.items.map(it=>{const [q,l,r]=it[lang],v=S.v[it.id],im=S.i[it.id],o=S.o[it.id]||"";n++;
   return `<div class="item${o?" open":""}" data-id="${it.id}"><h3><span>${q}</span><small>${n} / ${ALL.length}</small></h3><div class="poles"><span>${l}</span><span>${r}</span></div><div class="scale" role="radiogroup" aria-label="${esc(q)}">${[1,2,3,4,5,6,7].map(k=>`<button data-v="${k}" role="radio" aria-checked="${v==k}" class="${v==k?"on":""}">${k}</button>`).join("")}</div><div class="imp">${t.imp.map((x,k)=>`<button data-i="${k}" aria-pressed="${im===k}" class="${im===k?"on":""}">${x}</button>`).join("")}<button class="nt" data-n>${t.note}</button></div><textarea aria-label="${t.note}">${esc(o)}</textarea></div>`}).join("")}</section>`).join("");
@@ -194,7 +253,7 @@ function render(){
 }
 function prog(){const c=ALL.filter(x=>S.v[x.id]).length;$("pg").style.width=c/ALL.length*100+"%";$("ct").textContent=c+" / "+ALL.length}
 const code=()=>btoa(unescape(encodeURIComponent(JSON.stringify({n:S.n,v:S.v,i:S.i,o:S.o}))));
-function text(){const t=T[lang];return (S.n?S.n+"\n":"")+D.map(s=>"【"+s.h[lang=="zh"?0:1]+"】\n"+s.items.map(it=>{const [q,l,r]=it[lang],v=S.v[it.id],im=S.i[it.id],o=S.o[it.id];return "・"+q+"："+(v?v+"/7（"+l+" ↔ "+r+"）":"—")+(im!=null?" ["+t.imp[im]+"]":"")+(o?"\n　"+o:"")}).join("\n")).join("\n\n")}
+function text(){const t=T[lang],li={zh:0,ja:1,en:2}[lang],en=lang=="en",c=en?": ":"：",o1=en?" (":"（",o2=en?")":"）";return (S.n?S.n+"\n":"")+D.map(s=>(en?"["+s.h[li]+"]":"【"+s.h[li]+"】")+"\n"+s.items.map(it=>{const [q,l,r]=it[lang],v=S.v[it.id],im=S.i[it.id],o=S.o[it.id];return (en?"- ":"・")+q+c+(v?v+"/7"+o1+l+" ↔ "+r+o2:"—")+(im!=null?" ["+t.imp[im]+"]":"")+(o?"\n   "+o:"")}).join("\n")).join("\n\n")}
 function exp(){$("out").value=code()}
 function flash(id,m){$(id).textContent=m;setTimeout(()=>{$(id).textContent=""},2200)}
 async function copy(s,id){try{await navigator.clipboard.writeText(s);flash(id,T[lang].copied)}catch(e){const a=$("out");a.value=s;a.select();try{document.execCommand("copy");flash(id,T[lang].copied)}catch(_){}}}
@@ -212,7 +271,7 @@ form.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
  save();exp();if(other)cmp()});
 form.addEventListener("input",e=>{if(e.target.tagName!="TEXTAREA")return;const id=e.target.closest(".item").dataset.id,v=e.target.value.trim();if(v)S.o[id]=e.target.value;else delete S.o[id];save();exp()});
 $("nm").addEventListener("input",e=>{S.n=e.target.value;save();exp()});
-$("lz").onclick=()=>{lang="zh";save();render()};$("lj").onclick=()=>{lang="ja";save();render()};
+$("lz").onclick=()=>{lang="zh";save();render()};$("lj").onclick=()=>{lang="ja";save();render()};$("le").onclick=()=>{lang="en";save();render()};
 $("cpc").onclick=()=>copy(code(),"m1");$("cpt").onclick=()=>copy(text(),"m1");
 $("clr").onclick=()=>{if(!clrArm){clrArm=true;flash("m1",T[lang].confirm);setTimeout(()=>clrArm=false,3000);return}clrArm=false;S={n:"",v:{},i:{},o:{}};save();render();flash("m1",T[lang].cleared)};
 $("go").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("inp").value.trim()))));if(!o||typeof o.v!="object")throw 0;other={n:o.n||"",v:o.v||{},i:o.i||{},o:o.o||{}};cmp();$("cmp").scrollIntoView({block:"start"})}catch(e){flash("m2",T[lang].bad)}};
