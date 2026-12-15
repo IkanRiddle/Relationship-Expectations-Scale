@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关系期待量表</title>
+<meta name="claude:search" content="A bilingual Chinese and Japanese questionnaire for mapping expectations in a romantic relationship. Each item is a seven-step scale between two poles, plus a mark for how much it matters: dealbreaker, care, or flexible. Answers are saved in the browser, exported as a code, and two people's codes can be compared to see where they diverge. Similar to a compatibility quiz or couples' expectation checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a1214);--ink:light-dark(#22161a,#f3e9ea);--mute:light-dark(#76646a,#b8a3a8);--panel:light-dark(#f3e7e3,#26191c);--line:light-dark(#e2d1cc,#3c2a2f);--acc:light-dark(#c8344a,#ff6b7d);--sup:light-dark(#2a7a74,#5cc0b5);--onacc:light-dark(#fff,#1a1214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+:lang(ja) body,html[lang=ja] body{font-family:"Noto Sans JP","Noto Sans SC",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--acc);color:var(--onacc);padding:28px 0 22px}
+header h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;max-width:62ch;opacity:.92}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.lang{display:flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 14px;min-height:40px;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--onacc);color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.prog{flex:1;height:8px;background:var(--panel);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+.who{display:flex;gap:10px;align-items:center;margin:20px 0 4px}
+.who input{flex:1;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+.legend{font-size:14px;color:var(--mute);margin:8px 0 0}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top"><span data-t="kicker" style="font-size:14px;opacity:.9">关系期待对齐</span>
+   <div class="lang" role="group" aria-label="language"><button id="lz" aria-pressed="true">中文</button><button id="lj" aria-pressed="false">日本語</button></div></div>
+  <h1 data-t="title">关系期待量表</h1>
+  <p data-t="intro">每一项都是两端之间的七级刻度，选你实际想要的位置，不是你觉得「应该」的位置。再标一下这一项对你有多重要。两个人各自填完，交换代码，就能看到期待在哪里重合、在哪里分歧。</p>
+ </div>
+</header>
+<div class="bar"><div class="wrap"><div class="prog"><i id="pg"></i></div><span class="cnt" id="ct">0 / 0</span></div></div>
+<div class="wrap">
+ <div class="who"><label for="nm" data-t="name">填写人</label><input id="nm" autocomplete="off"></div>
+ <p class="legend" data-t="legend">在意度：底线 = 不满足就无法继续；在意 = 有分歧需要谈；随缘 = 怎样都可以。答案只保存在这个浏览器里。</p>
+</div>
+
+<style>
+section{margin-top:34px}
+section h2{font-size:22px;margin:0 0 4px;color:var(--acc)}
+.item{border-top:1px solid var(--line);padding:18px 0 16px}
+.item h3{font-size:17px;margin:0 0 10px;font-weight:500;display:flex;justify-content:space-between;gap:10px}
+.item h3 small{color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap}
+.poles{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.poles span:last-child{text-align:end}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.scale button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;font-size:14px;color:var(--mute)}
+.scale button:nth-child(4){border-style:dashed}
+.scale button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+.imp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.imp button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:14px}
+.imp button.on{border-color:var(--sup);background:var(--sup);color:var(--onacc)}
+.imp .nt{margin-inline-start:auto;border-style:dashed}
+.item textarea{display:none;width:100%;margin-top:10px;min-height:64px;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);resize:vertical}
+.item.open textarea{display:block}
+</style>
+<main class="wrap" id="form"></main>
+
+<style>
+.tools{background:var(--panel);margin-top:48px;padding:30px 0 60px}
+.tools h2{font-size:24px;margin:0 0 6px}
+.tools p{color:var(--mute);margin:0 0 12px;font-size:15px}
+.tools textarea{width:100%;min-height:96px;font-size:14px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:0;background:var(--acc);color:var(--onacc);font-weight:500}
+.btn.s{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.msg{font-size:14px;color:var(--sup);align-self:center}
+.cmp{margin-top:8px}
+.cmp h3{font-size:18px;margin:26px 0 8px}
+.ci{padding:12px 0;border-top:1px solid var(--line)}
+.ci b{font-weight:500}
+.track{position:relative;height:22px;margin:8px 0 2px;background:linear-gradient(90deg,var(--line) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:2px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%)}
+.track .a{background:var(--acc)}.track .b{background:var(--sup);outline:3px solid var(--panel)}
+.ci small{color:var(--mute);font-size:13px}
+.key{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<div class="tools"><div class="wrap">
+ <h2 data-t="expH">导出我的答案</h2>
+ <p data-t="expP">代码可以发给对方；文字版适合直接贴进信里。</p>
+ <textarea id="out" readonly></textarea>
+ <div class="row"><button class="btn" id="cpc" data-t="cpCode">复制代码</button><button class="btn s" id="cpt" data-t="cpText">复制文字版</button><button class="btn s" id="clr" data-t="clear">清空答案</button><span class="msg" id="m1" aria-live="polite"></span></div>
+ <h2 data-t="cmpH">和对方比较</h2>
+ <p data-t="cmpP">粘贴对方导出的代码。分歧大、且有一方标了底线或在意的项目排在最前面。</p>
+ <textarea id="inp"></textarea>
+ <div class="row"><button class="btn" id="go" data-t="cmpGo">比较</button><span class="msg" id="m2" aria-live="polite"></span></div>
+ <div class="cmp" id="cmp"></div>
+</div></div>
+
+<script>
+{
+const T={
+zh:{kicker:"关系期待对齐",title:"关系期待量表",intro:"每一项都是两端之间的七级刻度，选你实际想要的位置，不是你觉得「应该」的位置。再标一下这一项对你有多重要。两个人各自填完，交换代码，就能看到期待在哪里重合、在哪里分歧。",name:"填写人",legend:"在意度：底线 = 不满足就无法继续；在意 = 有分歧需要谈；随缘 = 怎样都可以。答案只保存在这个浏览器里。",imp:["底线","在意","随缘"],note:"备注",expH:"导出我的答案",expP:"代码可以发给对方；文字版适合直接贴进信里。",cpCode:"复制代码",cpText:"复制文字版",clear:"清空答案",cmpH:"和对方比较",cmpP:"粘贴对方导出的代码。分歧大、且有一方标了底线或在意的项目排在最前面。",cmpGo:"比较",copied:"已复制",cleared:"已清空",bad:"代码无法读取",me:"我",them:"对方",talk:"需要谈",diff:"有差异",same:"基本一致",gap:"差距",confirm:"再点一次确认清空",none:"无"},
+ja:{kicker:"関係への期待のすり合わせ",title:"関係期待スケール",intro:"各項目は両端のあいだの7段階です。「こうあるべき」ではなく、実際に望む位置を選んでください。そのうえで、その項目がどれほど大事かを印します。二人がそれぞれ記入してコードを交換すると、期待が重なるところと分かれるところが見えます。",name:"記入者",legend:"重要度：譲れない＝満たされなければ続けられない／気になる＝違いがあれば話し合いたい／こだわらない＝どちらでもいい。回答はこのブラウザにだけ保存されます。",imp:["譲れない","気になる","こだわらない"],note:"メモ",expH:"自分の回答を書き出す",expP:"コードは相手に送れます。テキスト版は手紙にそのまま貼れます。",cpCode:"コードをコピー",cpText:"テキスト版をコピー",clear:"回答を消去",cmpH:"相手と比べる",cmpP:"相手のコードを貼り付けてください。差が大きく、どちらかが「譲れない」か「気になる」を付けた項目が先に並びます。",cmpGo:"比べる",copied:"コピーしました",cleared:"消去しました",bad:"コードを読み取れません",me:"自分",them:"相手",talk:"話し合いが必要",diff:"違いあり",same:"ほぼ一致",gap:"差",confirm:"もう一度押すと消去します",none:"なし"}};
+const D=[
+["居住与空间|住まいと空間",[
+"a1|同居|同居|长期不同居|尽早同居|ずっと別居|早く同居したい",
+"a2|独处时间|一人の時間|需要大量独处|尽量待在一起|一人の時間が多く必要|できるだけ一緒にいたい",
+"a3|睡眠安排|寝る場所|分房睡|同床|別々の部屋|同じベッド",
+"a4|作息同步|生活リズム|各过各的作息|作息尽量一致|それぞれのリズム|リズムを合わせたい",
+"a5|居住地迁移|住む場所の移動|不为关系搬家|愿意跨城市或国家迁移|関係のために引っ越さない|都市や国をまたいでも移る",
+"a6|整洁标准|清潔さの基準|随意|严格|ゆるい|厳格"]],
+["身体与亲密|身体と親密さ",[
+"b1|日常身体接触|日常のスキンシップ|很少|频繁|少なめ|頻繁",
+"b2|公开场合的亲密|人前でのスキンシップ|完全不要|自然就好|まったくしない|自然にする",
+"b3|性在关系中的重要性|関係における性の重要度|可有可无|核心组成|なくてもいい|中核的",
+"b4|性的频率期待|性的な頻度への期待|低|高|低い|高い",
+"b5|性方面尝试新玩法的开放度|性的な面で新しいことを試す開放度|只要熟悉的方式|乐于尝试新花样|慣れたやり方だけ|新しいことを試したい",
+"b6|亲密推进的速度|親密さが進む速さ|慢慢来|很快|ゆっくり|早い"]],
+["排他性与边界|排他性と境界",[
+"c1|排他性（对真人）|排他性（現実の人に対して）|严格一对一|开放关系|厳格な一対一|オープンな関係",
+"c8|对虚拟角色的恋爱式投入（乙游、二次元、AI伴侣）|二次元キャラへの恋愛的な没入（乙女ゲーム、推し、AIコンパニオン）|也算不忠|完全没问题|浮気と同じ|まったく問題ない",
+"c2|与可能成为恋爱对象的朋友单独见面|恋愛対象になりうる友人と二人で会うこと|不能接受|完全没问题|受け入れられない|まったく問題ない",
+"c3|与前任联系|元恋人との連絡|断干净|正常来往|完全に断つ|普通に付き合う",
+"c4|手机与隐私|スマホとプライバシー|互不查看|互相完全透明|互いに見ない|完全に透明",
+"c5|对外公开关系|関係を周りに伝えること|不公开|告诉所有人|公にしない|誰にでも言う",
+"c6|在社交网络上展示|SNSに載せること|完全不发|经常发|一切出さない|よく載せる",
+"c7|嫉妒的表达|嫉妬の表し方|不该表现出来|可以直接表达|表に出すべきでない|率直に出していい"]],
+["沟通与情绪|コミュニケーションと感情",[
+"d1|日常联络频率|日常の連絡頻度|有事再联系|每天多次|用があるときだけ|1日に何度も",
+"d2|回复速度期待|返信速度への期待|几天也无所谓|希望很快回复|数日後でも平気|すぐ返してほしい",
+"d3|爱意的言语表达|愛情を言葉にすること|不说也懂|经常说出口|言わなくてもわかる|よく口にしてほしい",
+"d4|情绪支持的方式|感情面での支え方|帮我解决问题|先听我说、陪着我|問題を解決してほしい|まず聞いて寄り添ってほしい",
+"d5|冲突处理的时机|衝突への向き合い方|冷静几天再谈|当场说清楚|落ち着いてから話す|その場で話し合う",
+"d6|自己的自我开示深度|自分の自己開示の深さ|保留很多|几乎全部分享|多くを保留|ほぼ全部共有",
+"d9|期待对方的自我开示深度|相手に望む自己開示の深さ|对方保留很多也可以|希望对方几乎全部分享|多くを保留してもいい|ほぼ全部共有してほしい",
+"d7|情绪是否由伴侣来照顾|気分のケアをパートナーが担うか|各自消化自己的情绪|对方有责任安抚和照顾我的情绪|自分の気分は自分で処理|相手には気分をケアする責任がある",
+"d8|批评与反馈的直接程度|批判やフィードバックの率直さ|委婉|直接|遠回し|率直"]],
+["时间与优先级|時間と優先順位",[
+"e1|关系与事业|関係と仕事|事业优先|关系优先|仕事優先|関係優先",
+"e2|各自的朋友社交时间|それぞれの友人付き合い|很少|很多|少なめ|多め",
+"e3|融入对方的社交圈|相手の交友関係に入ること|各自分开|深度融合|別々に|深く溶け込む",
+"e4|节日与纪念日|記念日やイベント|不重要|必须重视|重要でない|必ず大切にする",
+"e5|计划性|計画性|随性|事先规划|気まぐれ|事前に計画",
+"e6|见面频率的最低需求|会う頻度の最低ライン|很低也可以|必须经常见|少なくても大丈夫|頻繁に会う必要がある",
+"e7|异地的接受度|遠距離の受け入れ度|不能接受|长期也可以|受け入れられない|長期でも大丈夫"]],
+["金钱与生活义务|お金と生活の分担",[
+"f1|财务结构|お金の管理|完全分开|完全合并|完全に別|完全に一緒",
+"f2|日常开销分担|日常の出費|严格AA|按收入或方便|きっちり割り勘|収入や都合に応じて",
+"f3|消费观|金銭感覚|节俭储蓄|享受当下|節約・貯蓄|今を楽しむ",
+"f4|大额支出是否商量|大きな出費の相談|自己决定|必须商量|自分で決める|必ず相談",
+"f5|家务分工|家事の分担|严格对半|按能力与意愿|きっちり半分|得意や意欲に応じて",
+"f6|生病或低谷时的照顾|病気や不調のときの世話|各自处理|全力照顾|各自で対処|全力で看る"]],
+["家庭与未来|家族と将来",[
+"g1|婚姻|結婚|不需要|必须|必要ない|必須",
+"g2|生育|子どもを産むこと|不要|一定要|望まない|必ず望む",
+"g3|领养|養子を迎えること|不考虑|积极考虑|考えない|積極的に考える",
+"g4|育儿投入|子育てへの関わり|有限|全身心|限定的|全力",
+"g5|与对方原生家庭的距离|相手の家族との距離|保持距离|亲密往来|距離を保つ|親しく行き来",
+"g6|赡养父母|親の扶養や介護|各自负责|共同承担|各自で|二人で担う",
+"g7|关系的时间尺度|関係の時間軸|走一步看一步|以终身为前提|その都度考える|生涯を前提に"]],
+["价值观与个人|価値観と個人",[
+"h1|价值观一致的需求|価値観の一致|差异很大也可以|必须高度一致|大きく違ってもいい|高い一致が必要",
+"h2|共同兴趣|共通の趣味|不需要|很重要|必要ない|とても重要",
+"h3|期待对方改变|相手に変化を望むこと|完全接受原样|希望一起成长改变|ありのままを受け入れる|共に変わっていきたい",
+"h4|支持对方的人生变动|相手の人生の転機を支えること|维持现状优先|无条件支持|現状維持を優先|無条件に支える",
+"h5|年龄与人生阶段差异|年齢や人生段階の差|必须相近|完全不在意|近くないと難しい|まったく気にしない",
+"h6|关系定义的明确程度|関係の定義の明確さ|不需要命名|必须明确定义|名前は要らない|明確に定義したい"]]
+].map(([h,a])=>({h:h.split("|"),items:a.map(s=>{const p=s.split("|");return{id:p[0],zh:[p[1],p[3],p[4]],ja:[p[2],p[5],p[6]]}})}));
+const ALL=D.flatMap(s=>s.items),K="rel-scale-v1";
+let lang="zh",S={n:"",v:{},i:{},o:{}},other=null,clrArm=false;
+try{const r=JSON.parse(localStorage.getItem(K)||"null");if(r&&r.v)S=Object.assign(S,r);if(r&&r.lang)lang=r.lang}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.assign({lang},S)))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id),form=$("form");
+function render(){
+ const t=T[lang],li=lang=="zh"?0:1;
+ document.documentElement.lang=lang=="zh"?"zh":"ja";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("lz").setAttribute("aria-pressed",lang=="zh");$("lj").setAttribute("aria-pressed",lang=="ja");
+ let n=0;
+ form.innerHTML=D.map(s=>`<section><h2>${s.h[li]}</h2>${s.items.map(it=>{const [q,l,r]=it[lang],v=S.v[it.id],im=S.i[it.id],o=S.o[it.id]||"";n++;
+  return `<div class="item${o?" open":""}" data-id="${it.id}"><h3><span>${q}</span><small>${n} / ${ALL.length}</small></h3><div class="poles"><span>${l}</span><span>${r}</span></div><div class="scale" role="radiogroup" aria-label="${esc(q)}">${[1,2,3,4,5,6,7].map(k=>`<button data-v="${k}" role="radio" aria-checked="${v==k}" class="${v==k?"on":""}">${k}</button>`).join("")}</div><div class="imp">${t.imp.map((x,k)=>`<button data-i="${k}" aria-pressed="${im===k}" class="${im===k?"on":""}">${x}</button>`).join("")}<button class="nt" data-n>${t.note}</button></div><textarea aria-label="${t.note}">${esc(o)}</textarea></div>`}).join("")}</section>`).join("");
+ $("nm").value=S.n;prog();exp();if(other)cmp();
+}
+function prog(){const c=ALL.filter(x=>S.v[x.id]).length;$("pg").style.width=c/ALL.length*100+"%";$("ct").textContent=c+" / "+ALL.length}
+const code=()=>btoa(unescape(encodeURIComponent(JSON.stringify({n:S.n,v:S.v,i:S.i,o:S.o}))));
+function text(){const t=T[lang];return (S.n?S.n+"\n":"")+D.map(s=>"【"+s.h[lang=="zh"?0:1]+"】\n"+s.items.map(it=>{const [q,l,r]=it[lang],v=S.v[it.id],im=S.i[it.id],o=S.o[it.id];return "・"+q+"："+(v?v+"/7（"+l+" ↔ "+r+"）":"—")+(im!=null?" ["+t.imp[im]+"]":"")+(o?"\n　"+o:"")}).join("\n")).join("\n\n")}
+function exp(){$("out").value=code()}
+function flash(id,m){$(id).textContent=m;setTimeout(()=>{$(id).textContent=""},2200)}
+async function copy(s,id){try{await navigator.clipboard.writeText(s);flash(id,T[lang].copied)}catch(e){const a=$("out");a.value=s;a.select();try{document.execCommand("copy");flash(id,T[lang].copied)}catch(_){}}}
+function cmp(){
+ const t=T[lang],w=k=>k===0?3:k===1?2:k===2?1:1.5;
+ const rows=ALL.filter(x=>S.v[x.id]&&other.v[x.id]).map(x=>{const a=S.v[x.id],b=other.v[x.id],g=Math.abs(a-b),mi=Math.min(S.i[x.id]??3,other.i[x.id]??3),sc=g*w(mi===3?null:mi);return{x,a,b,g,sc,lvl:(g>=3||(mi===0&&g>=2))?0:g>=2||(g==1&&mi===0)?1:2}}).sort((p,q)=>q.sc-p.sc||q.g-p.g);
+ const nm=esc(other.n||t.them),grp=[t.talk,t.diff,t.same];
+ $("cmp").innerHTML=`<div class="key"><span style="--c:var(--acc)">${esc(S.n||t.me)}</span><span style="--c:var(--sup)">${nm}</span></div>`+grp.map((g,k)=>{const r=rows.filter(z=>z.lvl==k);return `<h3>${g}（${r.length}）</h3>`+(r.length?r.map(z=>{const [q,l,rr]=z.x[lang],pa=(z.a-1)/6*100,pb=(z.b-1)/6*100,ia=S.i[z.x.id],ib=other.i[z.x.id],oa=S.o[z.x.id],ob=other.o[z.x.id];
+  return `<div class="ci"><b>${q}</b> <small>${t.gap} ${z.g}</small><div class="track"><i class="b" style="left:${pb}%"></i><i class="a" style="left:${pa}%"></i></div><div class="poles"><span>${l}</span><span>${rr}</span></div><small>${esc(S.n||t.me)}：${z.a}${ia!=null?" · "+t.imp[ia]:""}${oa?" · "+esc(oa):""}<br>${nm}：${z.b}${ib!=null?" · "+t.imp[ib]:""}${ob?" · "+esc(ob):""}</small></div>`}).join(""):`<p>${t.none}</p>`)}).join("");
+}
+form.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=b.closest(".item"),id=it.dataset.id;
+ if(b.dataset.v){S.v[id]=+b.dataset.v;it.querySelectorAll("[data-v]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});prog()}
+ else if(b.dataset.i!=null){const k=+b.dataset.i;S.i[id]=S.i[id]===k?undefined:k;if(S.i[id]===undefined)delete S.i[id];it.querySelectorAll("[data-i]").forEach(x=>{const on=+x.dataset.i===S.i[id];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}
+ else if(b.hasAttribute("data-n")){it.classList.toggle("open");if(it.classList.contains("open"))it.querySelector("textarea").focus()}
+ save();exp();if(other)cmp()});
+form.addEventListener("input",e=>{if(e.target.tagName!="TEXTAREA")return;const id=e.target.closest(".item").dataset.id,v=e.target.value.trim();if(v)S.o[id]=e.target.value;else delete S.o[id];save();exp()});
+$("nm").addEventListener("input",e=>{S.n=e.target.value;save();exp()});
+$("lz").onclick=()=>{lang="zh";save();render()};$("lj").onclick=()=>{lang="ja";save();render()};
+$("cpc").onclick=()=>copy(code(),"m1");$("cpt").onclick=()=>copy(text(),"m1");
+$("clr").onclick=()=>{if(!clrArm){clrArm=true;flash("m1",T[lang].confirm);setTimeout(()=>clrArm=false,3000);return}clrArm=false;S={n:"",v:{},i:{},o:{}};save();render();flash("m1",T[lang].cleared)};
+$("go").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("inp").value.trim()))));if(!o||typeof o.v!="object")throw 0;other={n:o.n||"",v:o.v||{},i:o.i||{},o:o.o||{}};cmp();$("cmp").scrollIntoView({block:"start"})}catch(e){flash("m2",T[lang].bad)}};
+render();
+}
+</script>
+</body>
+</html>
